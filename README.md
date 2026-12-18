@@ -97,9 +97,8 @@ Mô hình được đánh giá bằng tối thiểu hai chỉ số trong nhóm *
 .
 ├── data/
 │   ├── clean/                   # Dataset sạch đang dùng cho pipeline Bài 4
-│   ├── processed/              # Dataset sẵn sàng cho mô hình
-│   └── raw/                    # Dữ liệu thu thập và checkpoint hiện hành
-├── logs/                       # Ghi chú tiến trình và log
+│   ├── processed/              # Sinh cục bộ khi chạy pipeline, không commit
+│   └── raw/                    # Dữ liệu/checkpoint cục bộ, không commit
 ├── models/                     # Mô hình đã huấn luyện
 ├── notebooks/
 │   ├── 02_data_collection.ipynb # Notebook thu thập dữ liệu dự phòng
@@ -111,15 +110,17 @@ Mô hình được đánh giá bằng tối thiểu hai chỉ số trong nhóm *
 └── README.md
 ```
 
-Pipeline đang được duy trì để chạy lại nằm ở `src/`, `data/`, `notebooks/` và
-`outputs/`. `src/` chứa các module Python dùng chung; notebook thao tác và phân
-tích dữ liệu nằm trong `notebooks/`.
+Pipeline đang được duy trì để chạy lại nằm ở `src/`, `data/clean/`,
+`notebooks/` và `outputs/`. `src/` chứa các module Python dùng chung; notebook
+thao tác và phân tích dữ liệu nằm trong `notebooks/`. Thư mục `data/raw/`,
+`data/processed/` và `logs/` được tạo hoặc dùng cục bộ, không đưa lên GitHub.
 
 ### Phân loại thư mục theo bài tập
 
 - **Bài 1:** `README.md` — mục tiêu, câu hỏi nghiên cứu và phạm vi dự án.
-- **Bài 2:** `notebooks/02_data_collection.ipynb`, `data/raw/`,
-  `data/clean/` và log crawler trong `logs/`.
+- **Bài 2:** `notebooks/02_data_collection.ipynb`, dữ liệu/checkpoint cục bộ
+  trong `data/raw/` và dữ liệu sạch trong `data/clean/`. Raw data và log không
+  được commit.
 - **Bài 3:** hiện không có file riêng trong cây thư mục đang duy trì.
 - **Bài 4:** `notebooks/04_modeling.ipynb`, `src/`, `data/processed/`,
   `outputs/`, `models/` và `app.py`.
@@ -158,18 +159,18 @@ Không commit dữ liệu raw lớn, response HTML hoặc log riêng lên GitHub
 - Hoàng Bảo Hân: chất lượng dữ liệu, data dictionary, thiếu, trùng và ngoại lai ban đầu.
 - Thành viên 6: tài liệu, thuyết trình và quản lý mã nguồn/thư viện.
 
-## 13. Đẩy repository lên GitHub
+## 13. Cập nhật repository trên GitHub
 
 ```powershell
-git init
-git branch -M main
-git remote add origin https://github.com/duyngothoi2-cmyk/D-n-DAP.git
-git add README.md requirements.txt .gitignore app.py src notebooks outputs models
-git commit -m "Update README from Project Charter V3"
-git push -u origin main
+git status
+git add -A
+git diff --cached --stat
+git commit -m "Describe project update"
+git push
 ```
 
-Trước khi commit, kiểm tra `git status` và `git diff --cached --stat` để chắc rằng không có dữ liệu nhạy cảm hoặc file raw lớn bị đưa lên repository.
+Trước khi commit, kiểm tra `git status` và `git diff --cached --stat` để chắc
+rằng không có dữ liệu nhạy cảm, raw data hoặc log cục bộ bị đưa lên repository.
 
 ## 14. Bài tập 4: Mô hình hóa
 
