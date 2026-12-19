@@ -157,7 +157,7 @@ Không commit dữ liệu raw lớn, response HTML hoặc log riêng lên GitHub
 - Nguyễn Phú Cường: đánh giá chống thu thập tự động, nhóm biến pháp lý, loại hình, giá và ngày đăng, xử lý lỗi.
 - Nguyễn Lý Thành Nhân: kiến trúc dữ liệu và lưu trữ CSV/JSON/Parquet.
 - Hoàng Bảo Hân: chất lượng dữ liệu, data dictionary, thiếu, trùng và ngoại lai ban đầu.
-- Thành viên 6: tài liệu, thuyết trình và quản lý mã nguồn/thư viện.
+- Võ Sơn Thịnh: tài liệu, thuyết trình và quản lý mã nguồn/thư viện.
 
 ## 13. Cập nhật repository trên GitHub
 
