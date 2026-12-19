@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Local data and logs
+/data/raw/*
+/logs/*
+/data/processed/*
+/data/external/*
+!/data/raw/.gitkeep
+!/logs/.gitkeep
+
+# Local reference material and deliverables; keep out of GitHub
+/archive/
+/nguon_de/
+/reports/
+
+# Keep folder placeholders
+data/raw/.gitkeep
+data/processed/.gitkeep
+data/external/.gitkeep
+logs/.gitkeep
+
+# Local/editor files
+.vscode/
+.DS_Store
+Thumbs.db

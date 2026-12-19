@@ -1,0 +1,9 @@
+pandas>=2.0
+requests>=2.31
+beautifulsoup4>=4.12
+jupyter>=1.0
+ipykernel>=6.0
+scikit-learn>=1.2
+matplotlib>=3.7
+joblib>=1.2
+streamlit>=1.28
